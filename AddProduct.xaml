@@ -51,5 +51,7 @@
 
         <Button x:Name = "SaveAddButton" Click = "SaveAddButton_Click" Grid.Column = "2" Grid.Row = "7" Grid.ColumnSpan = "2">Сохранить</Button>
         <Button x:Name = "CancelAddButton" Click="CancelAddButton_Click" Grid.Column = "5" Grid.Row = "7" Grid.ColumnSpan = "2">Отмена</Button>
+        
     </Grid>
+    
 </Window>

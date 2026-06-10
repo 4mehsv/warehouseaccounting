@@ -18,28 +18,31 @@ namespace warehouseaccounting
     public partial class AddProduct : Window
     {
         public Product new_product { get; set; }
-        public AddProduct(string item)
+        public int selected_index = 0;
+
+        public AddProduct(Product product, int index)
         {
             InitializeComponent();
-            if (item != null) 
+            if (product != null) 
             {
-                var parts_of_selected_item = item.Split(" ");
-                NameInputTextBox.Text = parts_of_selected_item[0].ToString();
-                ArticleInputTextBox.Text = parts_of_selected_item[1].ToString();
-                CategoryInputTextBox.Text = parts_of_selected_item[2].ToString();
-                PriceInputTextBox.Text = parts_of_selected_item[3].ToString();
-                CountInputTextBox.Text = parts_of_selected_item[4].ToString();
+                selected_index = index;
+                NameInputTextBox.Text = product.Name;
+                ArticleInputTextBox.Text = product.Article;
+                CategoryInputTextBox.Text = product.Category;
+                PriceInputTextBox.Text = product.Price;
+                CountInputTextBox.Text = product.Count.ToString();
             }
         }
 
         private void SaveAddButton_Click(object sender, RoutedEventArgs e)
         {
-            if (NameInputTextBox.Text != null && ArticleInputTextBox.Text != null && CategoryInputTextBox.Text != null
+            bool bool_name = double.TryParse(NameInputTextBox.Text, out var result_name);
+            bool bool_category = double.TryParse(CategoryInputTextBox.Text,out var result_category);
+            if (NameInputTextBox.Text != null && bool_name != true && bool_category != true && ArticleInputTextBox.Text != null && CategoryInputTextBox.Text != null
                 && double.TryParse(PriceInputTextBox.Text, out var result_price) && result_price >= 0.01 && result_price < 999999.99
                 && int.TryParse(CountInputTextBox.Text, out var result_count) && result_count > 0 && result_count <= 100000) 
             { 
-                new_product = new(NameInputTextBox.Text, ArticleInputTextBox.Text, CategoryInputTextBox.Text, PriceInputTextBox.Text, CountInputTextBox.Text);
-                DialogResult = true;
+                new_product = new(selected_index, NameInputTextBox.Text, ArticleInputTextBox.Text, CategoryInputTextBox.Text, PriceInputTextBox.Text, Convert.ToInt32(CountInputTextBox.Text));
                 Close();
             }
             else 

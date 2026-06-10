@@ -8,8 +8,11 @@
         ResizeMode="NoResize"
         Title="Складской учет" Height="600" Width="1024">
     <TabControl>
+        
         <TabItem Header="Управление товарами">
+            
             <Grid>
+                
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition/>
                     <ColumnDefinition/>
@@ -20,6 +23,7 @@
                     <ColumnDefinition/>
                     <ColumnDefinition/>
                 </Grid.ColumnDefinitions>
+                
                 <Grid.RowDefinitions>
                     <RowDefinition/>
                     <RowDefinition/>
@@ -30,23 +34,90 @@
                     <RowDefinition/>
                     <RowDefinition/>
                 </Grid.RowDefinitions>
+                
                 <Button x:Name = "AddButton" Click ="AddButton_Click" Grid.Column = "2" Grid.Row = "1" Style = "{StaticResource MainWindowsButtonsStyle}">Добавить</Button>
                 <Button x:Name = "RemoveButton" Click = "RemoveButton_Click" Grid.Column = "3" Grid.Row = "1" Style = "{StaticResource MainWindowsButtonsStyle}">Удалить</Button>
                 <Button x:Name = "EditButton" Click = "EditButton_Click" Grid.Column="4" Grid.Row= "1" Style = "{StaticResource MainWindowsButtonsStyle}">Редактировать</Button>
                 <Button x:Name = "UpdateButton" Click ="UpdateButton_Click" Grid.Column = "5" Grid.Row = "1" Style = "{StaticResource MainWindowsButtonsStyle}">Обновить</Button>
-
-                <TextBlock Grid.Column = "1" Grid.Row = "2" Style="{StaticResource ListsTextBlocksStyle}">id</TextBlock>
-                <TextBlock Grid.Column = "2" Grid.Row = "2" Style="{StaticResource ListsTextBlocksStyle}">Название</TextBlock>
-                <TextBlock Grid.Column = "3" Grid.Row = "2" Style="{StaticResource ListsTextBlocksStyle}">Артикул</TextBlock>
-                <TextBlock Grid.Column = "4" Grid.Row = "2" Style="{StaticResource ListsTextBlocksStyle}">Категория</TextBlock>
-                <TextBlock Grid.Column = "5" Grid.Row = "2" Style="{StaticResource ListsTextBlocksStyle}">Цена</TextBlock>
-                <TextBlock Grid.Column = "6" Grid.Row = "2" Style="{StaticResource ListsTextBlocksStyle}">Количество</TextBlock>
-
-                <ListBox x:Name = "ProductsList" Grid.Column = "1" Grid.Row = "3" Grid.ColumnSpan = "6" Grid.RowSpan = "4"></ListBox>
+                
+                <TextBlock Grid.Column="1" Grid.Row="2" Grid.ColumnSpan="6" Style="{StaticResource ListsTextBlocksStyle}">Товары</TextBlock>
+                <ListView x:Name="ProductsList" Grid.Column="1" Grid.Row="3" Grid.ColumnSpan="6" Grid.RowSpan="4">
+                    
+                    <ListView.View>
+                        
+                        <GridView>
+                            
+                            <GridViewColumn Header="id" Width="40" DisplayMemberBinding="{Binding Id}"/>
+                            <GridViewColumn Header="Название" Width="150" DisplayMemberBinding="{Binding Name}"/>
+                            <GridViewColumn Header="Артикул" Width="150" DisplayMemberBinding="{Binding Article}"/>
+                            <GridViewColumn Header="Категория" Width="150" DisplayMemberBinding="{Binding Category}"/>
+                            <GridViewColumn Header="Цена" Width="150" DisplayMemberBinding="{Binding Price}"/>
+                            <GridViewColumn Header="Количество" Width="115" DisplayMemberBinding="{Binding Count}"/>
+                            
+                        </GridView>
+                        
+                    </ListView.View>
+                    
+                </ListView>
+                
             </Grid>
-        </TabItem>
-        <TabItem Header = "Управление поставщиками">
             
         </TabItem>
+        
+        <TabItem Header = "Управление поставщиками">
+            
+            <Grid>
+                
+                <Grid.ColumnDefinitions>
+                    
+                       <ColumnDefinition/>
+                       <ColumnDefinition/>
+                       <ColumnDefinition/>
+                       <ColumnDefinition/>
+                       <ColumnDefinition/>
+                       <ColumnDefinition/>
+                       <ColumnDefinition/>
+                       <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                
+                <Grid.RowDefinitions>
+                       <RowDefinition/>
+                       <RowDefinition/>
+                       <RowDefinition/>
+                       <RowDefinition/>
+                       <RowDefinition/>
+                       <RowDefinition/>
+                       <RowDefinition/>
+                       <RowDefinition/>
+                </Grid.RowDefinitions>
+                
+                <Button x:Name = "AddSupplierButton" Click ="AddSupplierButton_Click" Grid.Column = "2" Grid.Row = "1" Style = "{StaticResource MainWindowsButtonsStyle}">Добавить</Button>
+                <Button x:Name = "RemoveSupplierButton" Click = "RemoveSupplierButton_Click" Grid.Column = "3" Grid.Row = "1" Style = "{StaticResource MainWindowsButtonsStyle}">Удалить</Button>
+                <Button x:Name = "EditSupplierButton" Click = "EditSupplierButton_Click" Grid.Column="4" Grid.Row= "1" Style = "{StaticResource MainWindowsButtonsStyle}">Редактировать</Button>
+                <Button x:Name = "UpdateSupplierButton" Click ="UpdateSupplierButton_Click" Grid.Column = "5" Grid.Row = "1" Style = "{StaticResource MainWindowsButtonsStyle}">Обновить</Button>
+                
+                <TextBlock  Grid.Column="1" Grid.Row="2" Grid.ColumnSpan="6" Style="{StaticResource ListsTextBlocksStyle}">Поставщики</TextBlock>
+                <ListView x:Name="SuppliersList" Grid.Column="1" Grid.Row="3" Grid.ColumnSpan="6" Grid.RowSpan="4">
+                    <ListView.View>
+                        
+                        <GridView>
+                            
+                            <GridViewColumn Header="id" Width="40" DisplayMemberBinding="{Binding Id}"/>
+                            <GridViewColumn Header="Название" Width="150" DisplayMemberBinding="{Binding Title}"/>
+                            <GridViewColumn Header="ИНН" Width="165" DisplayMemberBinding="{Binding INN}"/>
+                            <GridViewColumn Header="Контактное лицо" Width="200" DisplayMemberBinding="{Binding Person}"/>
+                            <GridViewColumn Header="Телефон" Width="200" DisplayMemberBinding="{Binding Number}"/>
+                            
+                        </GridView>
+                        
+                    </ListView.View>
+                    
+                </ListView>
+                
+            </Grid>
+            
+        </TabItem>
+        
     </TabControl>
+    
 </Window>
